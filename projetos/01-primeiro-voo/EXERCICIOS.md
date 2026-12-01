@@ -8,7 +8,7 @@ Variações ao `primeiro_voo.py`, uma por ficheiro em `exercicios/`. O original 
 | 2 | `ex2_parametros.py` | Altura e lado passados na linha de comandos (`python3 ex2_parametros.py 15 30`) | feito, falta valor por defeito sem argumentos |
 | 3 | `ex3_land.py` | Aterra no último ponto com LAND e só termina quando o drone desarma (lê o HEARTBEAT) | feito |
 | 4 | `ex4_tempos.py` | Cronometra cada lado e calcula a velocidade média | feito |
-| 5 | | Failsafe de bateria feito no script | por fazer |
+| 5 | `ex5_bateria.py` | Lê `SYS_STATUS.battery_remaining` antes de cada ponto e, abaixo de 30%, interrompe o percurso e faz RTL | feito |
 | 6 | | Telemetria com `MAV_CMD_SET_MESSAGE_INTERVAL` em vez de tudo a 4 Hz | por fazer |
 | 7 | | Círculo de 15 m com 12 pontos | por fazer |
 
@@ -24,11 +24,6 @@ Tempo: 5.5 s, velocidade: 3.6 m/s
 O primeiro lado é o mais lento porque o drone parte parado, logo a seguir à descolagem.
 
 ## Por fazer
-
-### Ex. 5 · Failsafe de bateria
-Antes de cada ponto, lê a bateria. Se estiver abaixo de 30%, imprime um aviso e faz RTL imediatamente.
-- **Pista:** mensagem `SYS_STATUS`, campo `battery_remaining` (%). No MAVProxy podes simular bateria fraca com `param set SIM_BATT_CAP_AH 0.5`.
-- **Verificação:** com bateria baixa, o drone interrompe o percurso e volta.
 
 ### Ex. 6 · Telemetria eficiente
 Substitui o `request_data_stream_send` (tudo a 4 Hz) por pedidos individuais:
