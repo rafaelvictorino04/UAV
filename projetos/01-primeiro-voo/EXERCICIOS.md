@@ -10,7 +10,7 @@ Variações ao `primeiro_voo.py`, uma por ficheiro em `exercicios/`. O original 
 | 4 | `ex4_tempos.py` | Cronometra cada lado e calcula a velocidade média | feito |
 | 5 | `ex5_bateria.py` | Lê `SYS_STATUS.battery_remaining` antes de cada ponto e, abaixo de 30%, interrompe o percurso e faz RTL | feito |
 | 6 | | Telemetria com `MAV_CMD_SET_MESSAGE_INTERVAL` em vez de tudo a 4 Hz | por fazer |
-| 7 | | Círculo de 15 m com 12 pontos | por fazer |
+| 7 | `ex7_circulo.py` | Círculo de 15 m de raio à volta de casa, com 12 pontos calculados com `cos` e `sin` | feito |
 
 Resultado do exercício 4 (lados de 20 m a 10 m de altura):
 
@@ -30,9 +30,3 @@ Substitui o `request_data_stream_send` (tudo a 4 Hz) por pedidos individuais:
 `GLOBAL_POSITION_INT` a 2 Hz, `LOCAL_POSITION_NED` a 5 Hz, `HEARTBEAT` fica como está.
 - **Pista:** comando `MAV_CMD_SET_MESSAGE_INTERVAL` (id 511). `param1` = id da mensagem, `param2` = intervalo em **microssegundos**.
 - **Verificação:** grava uma captura nova, corre o `analisar_voo.py` e compara os kbit/s com os 31,5 kbit/s do primeiro voo. Registar a diferença no README.
-
-### Ex. 7 · Desafio: círculo
-Voa um círculo de raio 15 m com 12 pontos.
-- **Pista:** `math.cos` e `math.sin`, ângulo = 2π · i / 12.
-- **Verificação:** um dodecágono quase redondo no QGC.
-
